@@ -379,7 +379,7 @@ class IntoIter internal constructor(
     }
 
     private fun follow(initial: DirEntry): Result<DirEntry> {
-        var dent =
+        val dent =
             DirEntry
                 .fromPath(sys, depth, initial.path(), true)
                 .getOrElse { return Result.failure(it) }
