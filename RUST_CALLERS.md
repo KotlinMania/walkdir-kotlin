@@ -16,36 +16,37 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `walkdir` | `walkdir` | 22 | 12 | 9 | 5 |
+| `walkdir` | `walkdir` | 26 | 14 | 11 | 5 |
 
 ## `walkdir`
 
-### Inbound symbols (5 distinct, 22 total `use` sites)
+### Inbound symbols (5 distinct, 26 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `walkdir`.
 
-#### `walkdir::WalkDir` — 16 site(s) (4 codex, 12 other, 10 caller crates)
+#### `walkdir::WalkDir` — 19 site(s) (4 codex, 15 other, 12 caller crates)
 
 - ✅ `codex-kotlin/codex-core` `tests/common/lib.rs:399` — `use walkdir::WalkDir`
 - ✅ `codex-kotlin/codex-exec` `tests/suite/ephemeral.rs:6` — `use walkdir::WalkDir`
 - ✅ `codex-kotlin/codex-exec` `tests/suite/resume.rs:10` — `use walkdir::WalkDir`
 - ✅ `codex-kotlin/core_test_support` `lib.rs:399` — `use walkdir::WalkDir`
+- `criterion-kotlin/criterion` `src/fs.rs:6` — `use walkdir::WalkDir`
+- `criterion-kotlin/criterion` `tests/criterion_tests.rs:14` — `use walkdir::WalkDir`
 - `ignore-kotlin/ignore` `examples/walk.rs:2` — `use walkdir::WalkDir`
 - `ignore-kotlin/ignore` `src/walk.rs:10` — `use walkdir::WalkDir`
 - `insta-kotlin/insta` `src/glob.rs:7` — `use walkdir::WalkDir`
 - `lalrpop-kotlin/lalrpop` `src/build/mod.rs:19` — `use walkdir::WalkDir`
 - `notify-kotlin/notify` `src/inotify.rs:20` — `use walkdir::WalkDir`
 - `notify-kotlin/notify` `src/kqueue.rs:18` — `use walkdir::WalkDir`
-- `notify-kotlin/notify` `src/poll.rs:79` — `use walkdir::WalkDir`
-- `starlark-kotlin/starlark_bin` `bin/main.rs:30` — `use walkdir::WalkDir`
-- _… and 4 more site(s)._
+- _… and 7 more site(s)._
 
 #### `walkdir::Error` — 1 site(s) (1 codex, 0 other, 1 caller crates)
 
 - ✅ `codex-kotlin/codex-git-utils` `src/errors.rs:6` — `use walkdir::Error as WalkdirError`
 
-#### `walkdir::DirEntry` — 3 site(s) (0 codex, 3 other, 2 caller crates)
+#### `walkdir::DirEntry` — 4 site(s) (0 codex, 4 other, 3 caller crates)
 
+- `criterion-kotlin/criterion` `src/fs.rs:6` — `use walkdir::DirEntry`
 - `syn-kotlin/syn` `tests/repo/mod.rs:16` — `use walkdir::DirEntry`
 - `syntect-kotlin/syntect` `examples/synstats.rs:17` — `use walkdir::DirEntry`
 - `syntect-kotlin/syntect` `examples/syntest.rs:25` — `use walkdir::DirEntry`
