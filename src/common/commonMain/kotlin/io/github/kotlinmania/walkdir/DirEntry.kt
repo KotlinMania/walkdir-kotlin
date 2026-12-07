@@ -133,7 +133,7 @@ class DirEntry private constructor(
         return res.fold(
             onSuccess = { Result.success(it) },
             onFailure = { err ->
-                val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                 Result.failure(Error.fromEntry(this, io))
             },
         )
@@ -176,7 +176,7 @@ class DirEntry private constructor(
             val tyRes = ent.fileType()
             val ty =
                 tyRes.getOrElse { err ->
-                    val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                    val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     return Result.failure(Error.fromPath(depth, ent.path(), io))
                 }
             // On Windows the upstream eagerly calls `ent.metadata()` for both the
@@ -210,7 +210,7 @@ class DirEntry private constructor(
             val mdRes = if (follow) sys.metadata(pb) else sys.symlinkMetadata(pb)
             val md =
                 mdRes.getOrElse { err ->
-                    val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                    val io = err as? IoError ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     return Result.failure(Error.fromPath(depth, pb, io))
                 }
             return Result.success(

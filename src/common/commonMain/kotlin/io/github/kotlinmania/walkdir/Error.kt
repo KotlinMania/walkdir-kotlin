@@ -124,7 +124,7 @@ class Error private constructor(
                 is ErrorInner.Io -> it.err.kind
                 is ErrorInner.Loop -> IoErrorKind.OTHER
             }
-        return IoError(kind, message ?: "", this)
+        return IoError(kind, message.orEmpty(), this)
     }
 
     /**
@@ -132,7 +132,7 @@ class Error private constructor(
      */
     fun description(): String =
         when (val it = inner) {
-            is ErrorInner.Io -> it.err.message ?: ""
+            is ErrorInner.Io -> it.err.message.orEmpty()
             is ErrorInner.Loop -> "file system loop found"
         }
 
@@ -163,9 +163,9 @@ class Error private constructor(
             when (inner) {
                 is ErrorInner.Io ->
                     if (inner.path == null) {
-                        inner.err.message ?: ""
+                        inner.err.message.orEmpty()
                     } else {
-                        "IO error for operation on ${inner.path}: ${inner.err.message ?: ""}"
+                        "IO error for operation on ${inner.path}: ${inner.err.message.orEmpty()}"
                     }
                 is ErrorInner.Loop ->
                     "File system loop found: ${inner.child} points to an ancestor ${inner.ancestor}"

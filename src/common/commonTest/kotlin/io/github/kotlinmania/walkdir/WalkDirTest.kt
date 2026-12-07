@@ -40,7 +40,7 @@ private class InMemorySys : Sys {
             when {
                 ty.isDir -> nodes[path] = TestNode.Dir(children.toMutableList())
                 ty.isSymlink -> {
-                    val target = children.firstOrNull() ?: ""
+                    val target = children.firstOrNull().orEmpty()
                     nodes[path] = TestNode.Symlink(target)
                     symlinkTargets[path] = target
                 }
@@ -294,7 +294,7 @@ private class TestDir(
         sys.symlink(target = targetPath, link = join(linkName))
     }
 
-    fun readLink(linkPath: String): String = sys.readLink(linkPath) ?: ""
+    fun readLink(linkPath: String): String = sys.readLink(linkPath).orEmpty()
 
     fun runRecursive(wd: WalkDir): RecursiveResults {
         val iter = wd.intoIter(sys)
@@ -1317,7 +1317,6 @@ class WalkDirTest {
                 .new(dir.path)
                 .intoIter(dir.sys)
                 .filterEntry { ent -> ent.fileName() != "baz" }
-        val r = dir.runRecursive(WalkDir.new(dir.path))
         val seen = mutableListOf<String>()
         val it = wd
         while (it.hasNext()) {
@@ -1472,5 +1471,3 @@ class WalkDirTest {
         }
     }
 }
-
-private fun Map<String, Pair<FileType, List<String>>>.toInMemory(): Sys = InMemorySys(this)

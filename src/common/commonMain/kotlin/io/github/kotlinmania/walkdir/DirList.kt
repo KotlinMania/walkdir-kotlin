@@ -26,7 +26,6 @@ internal sealed class DirList : Iterator<Result<DirEntry>> {
         val it: Iterator<Result<RawDirEntry>>?,
     ) : DirList() {
         private val cached: ArrayDeque<Result<DirEntry>> = ArrayDeque()
-        private var pulledOne: Boolean = false
 
         override fun hasNext(): Boolean {
             if (cached.isNotEmpty()) return true
@@ -60,12 +59,11 @@ internal sealed class DirList : Iterator<Result<DirEntry>> {
                     onFailure = { err ->
                         val io =
                             err as? IoError
-                                ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                                ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                         Result.failure<DirEntry>(Error.fromIo(depth + 1, io))
                     },
                 )
             cached.addLast(entry)
-            pulledOne = true
         }
     }
 

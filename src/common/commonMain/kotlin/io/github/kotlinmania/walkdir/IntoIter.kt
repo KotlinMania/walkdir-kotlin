@@ -122,7 +122,7 @@ class IntoIter internal constructor(
                         onFailure = { err ->
                             val io =
                                 err as? IoError
-                                    ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                                    ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                             Result.failure(Error.fromPath(0, s, io))
                         },
                     )
@@ -270,7 +270,7 @@ class IntoIter internal constructor(
                 mdRes.getOrElse { err ->
                     val io =
                         err as? IoError
-                            ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                            ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     return Result.failure(Error.fromPath(dent.depth(), dent.path(), io))
                 }
             if (md.fileType.isDir) {
@@ -315,7 +315,7 @@ class IntoIter internal constructor(
                 onFailure = { err ->
                     val io =
                         err as? IoError
-                            ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                            ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     DirList.Opened(
                         depth = depth,
                         pendingError = Error.fromPath(depth, dent.path(), io),
@@ -346,7 +346,7 @@ class IntoIter internal constructor(
                 Ancestor.new(sys, dent).getOrElse { err ->
                     val io =
                         err as? IoError
-                            ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                            ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     return Result.failure(Error.fromIo(depth, io))
                 }
             stackPath.add(ancestor)
@@ -398,7 +398,7 @@ class IntoIter internal constructor(
             hchildRes.getOrElse { err ->
                 val io =
                     err as? IoError
-                        ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                        ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                 return Result.failure(Error.fromIo(depth, io))
             }
         for (ancestor in stackPath.asReversed()) {
@@ -406,7 +406,7 @@ class IntoIter internal constructor(
                 ancestor.isSame(hchild).getOrElse { err ->
                     val io =
                         err as? IoError
-                            ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                            ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                     return Result.failure(Error.fromIo(depth, io))
                 }
             if (isSame) {
@@ -422,7 +422,7 @@ class IntoIter internal constructor(
             dentDeviceRes.getOrElse { err ->
                 val io =
                     err as? IoError
-                        ?: IoError(IoErrorKind.OTHER, err.message ?: "", err)
+                        ?: IoError(IoErrorKind.OTHER, err.message.orEmpty(), err)
                 return Result.failure(Error.fromEntry(dent, io))
             }
         val rd = rootDevice ?: error("BUG: called isSameFileSystem without root device")
