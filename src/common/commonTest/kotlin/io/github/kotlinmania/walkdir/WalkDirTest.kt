@@ -1335,6 +1335,64 @@ class WalkDirTest {
     }
 
     @Test
+    fun filterEntryChained() {
+        val dir = TestDir.tmp()
+        dir.mkdirp("foo/bar/baz/abc")
+        dir.mkdirp("quux/nested")
+        dir.touch("keep.txt")
+
+        val visitedBySecond = mutableListOf<String>()
+        val it =
+            WalkDir
+                .new(dir.path)
+                .sortByFileName()
+                .intoIter(dir.sys)
+                .filterEntry { ent -> ent.fileName() != "baz" }
+                .filterEntry { ent ->
+                    visitedBySecond.add(ent.fileName())
+                    ent.fileName() != "quux"
+                }
+        val seen = mutableListOf<String>()
+        while (it.hasNext()) {
+            seen.add(it.next().getOrThrow().path())
+        }
+
+        val expected =
+            listOf(
+                dir.path,
+                dir.join("foo"),
+                dir.join("foo/bar"),
+                dir.join("keep.txt"),
+            )
+        assertEquals(expected, seen)
+        assertFalse(visitedBySecond.contains("baz"))
+        assertFalse(visitedBySecond.contains("abc"))
+        assertFalse(visitedBySecond.contains("nested"))
+    }
+
+    @Test
+    fun maxOpenClampsNonPositive() {
+        val dir = TestDir.tmp()
+        dir.mkdirp("a/b")
+        dir.touch("a/b/c")
+
+        val rZero = dir.runRecursive(WalkDir.new(dir.path).maxOpen(0))
+        rZero.assertNoErrors()
+        val rNeg = dir.runRecursive(WalkDir.new(dir.path).maxOpen(-5))
+        rNeg.assertNoErrors()
+
+        val expected =
+            listOf(
+                dir.path,
+                dir.join("a"),
+                dir.join("a/b"),
+                dir.join("a/b/c"),
+            )
+        assertEquals(expected, rZero.sortedPaths())
+        assertEquals(expected, rNeg.sortedPaths())
+    }
+
+    @Test
     fun sortBy() {
         val dir = TestDir.tmp()
         dir.mkdirp("foo/bar/baz/abc")

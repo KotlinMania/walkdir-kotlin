@@ -216,7 +216,7 @@ class WalkDir private constructor(
      */
     fun maxOpen(n: Int): WalkDir {
         var fixed = n
-        if (fixed == 0) {
+        if (fixed <= 0) {
             fixed = 1
         }
         opts.maxOpen = fixed
