@@ -33,12 +33,9 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+winapi-util-kotlin = { module = "io.github.kotlinmania:winapi-util-kotlin", version = "0.1.2" }
 
 [bundles]
-template-commonMain = [
-  "kotlinx-coroutines-core",
-  "collections-immutable",
-]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
+walkdir-commonMain = [
+  "winapi-util-kotlin",
 ]
