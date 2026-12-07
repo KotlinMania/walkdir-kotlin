@@ -41,12 +41,17 @@ class FilterEntry internal constructor(
     override fun hasNext(): Boolean {
         if (pending != null) return true
         if (exhausted) return false
+        advance()
+        return pending != null
+    }
+
+    private fun advance() {
         while (it.hasNext()) {
             val nextResult = it.next()
             val failure = nextResult.exceptionOrNull()
             if (failure != null) {
                 pending = Result.failure(failure)
-                return true
+                return
             }
             val dent = nextResult.getOrThrow()
             if (!predicate(dent)) {
@@ -56,10 +61,9 @@ class FilterEntry internal constructor(
                 continue
             }
             pending = Result.success(dent)
-            return true
+            return
         }
         exhausted = true
-        return false
     }
 
     override fun next(): Result<DirEntry> {
