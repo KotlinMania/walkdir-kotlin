@@ -20,7 +20,7 @@ struct WalkdirExportTests {
         #expect(desc.contains("minDepth=1"))
         #expect(desc.contains("maxDepth=4"))
         #expect(desc.contains("followLinks=true"))
-        #expect(desc.contains("followRootLinks=false"))
+        #expect(desc.contains("followRootLink=false"))
         #expect(desc.contains("contentsFirst=true"))
         #expect(desc.contains("sameFileSystem=true"))
         #expect(desc.contains("maxOpen=1"))
