@@ -37,5 +37,6 @@ winapi-util-kotlin = { module = "io.github.kotlinmania:winapi-util-kotlin", vers
 
 [bundles]
 walkdir-commonMain = [
+  "rust-lang-kotlin",
   "winapi-util-kotlin",
 ]
