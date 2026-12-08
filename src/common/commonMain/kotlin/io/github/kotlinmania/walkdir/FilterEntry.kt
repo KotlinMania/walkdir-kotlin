@@ -105,8 +105,28 @@ class FilterEntry internal constructor(
      * `Sequence.filter` method (because directory entries are yielded after
      * they've been descended into).
      */
-    fun filterEntry(predicate: (DirEntry) -> Boolean): FilterEntry =
-        FilterEntry(it, predicate)
+    fun filterEntry(predicate: (DirEntry) -> Boolean): FilterEntry {
+        val prev = this.predicate
+        val composed: (DirEntry) -> Boolean = { dent -> prev(dent) && predicate(dent) }
+        val nextFilter = FilterEntry(it, composed)
+        val buffered = pending
+        if (buffered != null) {
+            pending = null
+            val failure = buffered.exceptionOrNull()
+            if (failure != null) {
+                nextFilter.pending = buffered
+            } else {
+                val dent = buffered.getOrThrow()
+                if (predicate(dent)) {
+                    nextFilter.pending = buffered
+                } else if (dent.isDirPublic()) {
+                    it.skipCurrentDir()
+                }
+            }
+        }
+        nextFilter.exhausted = exhausted
+        return nextFilter
+    }
 
     /**
      * Skips the current directory.
