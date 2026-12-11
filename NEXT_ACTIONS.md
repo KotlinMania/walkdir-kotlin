@@ -5,12 +5,12 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 3/7 (42.9%)
-- **Function parity:** 27/110 matched (target 32) — 24.5%
+- **Function parity:** 28/110 matched (target 29) — 25.5%
 - **Class/type parity:** 4/8 matched (target 6) — 50.0%
-- **Combined symbol parity:** 31/118 matched (target 38) — 26.3%
-- **Average inline-code cosine:** 0.05 (function body across 3 matched files)
-- **Average documentation cosine:** 0.49 (doc text across 3 matched files)
-- **Cheat-zeroed Files:** 2
+- **Combined symbol parity:** 32/118 matched (target 35) — 27.1%
+- **Average inline-code cosine:** 0.16 (function body across 3 matched files)
+- **Average documentation cosine:** 0.63 (doc text across 3 matched files)
+- **Cheat-zeroed Files:** 0
 - **Critical Issues:** 3 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
 - **Excellent:** 0 files with >=0.85 function similarity
@@ -31,33 +31,33 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 1. error
 
-- **Target:** `walkdir.Error`
-- **Similarity:** 0.16
+- **Target:** `error.Error`
+- **Similarity:** 0.22
 - **Dependents:** 3
-- **Priority Score:** 3011608.5
-- **Functions:** 13/14 matched (target 15)
-- **Missing functions:** `fmt`
+- **Priority Score:** 3011607.8
+- **Functions:** 13/14 matched
+- **Missing functions:** `from`
 - **Types:** 2/2 matched (target 4)
 - **Missing types:** _none_
 
 ### 2. dent
 
-- **Target:** `walkdir.DirEntry [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `dent.Dent`
+- **Similarity:** 0.17
 - **Dependents:** 0
-- **Priority Score:** 82310.0
-- **Functions:** 13/21 matched (target 15)
-- **Missing functions:** `metadata_internal`, `from_entry`, `from_entry`, `from_path`, `from_path`, `clone`, `clone`, `fmt`
+- **Priority Score:** 72308.3
+- **Functions:** 14/21 matched (target 14)
+- **Missing functions:** `metadata_internal`, `from_entry`, `from_entry`, `from_path`, `from_path`, `clone`, `clone`
 - **Types:** 2/2 matched
 - **Missing types:** _none_
 
 ### 3. util
 
-- **Target:** `walkdir.Util [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `util.Util`
+- **Similarity:** 0.09
 - **Dependents:** 0
-- **Priority Score:** 20310.0
-- **Functions:** 1/3 matched (target 2)
+- **Priority Score:** 20309.1
+- **Functions:** 1/3 matched (target 1)
 - **Missing functions:** `device_num`, `device_num`
 - **Types:** 0/0 matched
 - **Missing types:** _none_
